@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>异人之下 · 本命异人打法鉴定</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-aura bg-aura-1" aria-hidden="true"></div>
+  <div class="bg-aura bg-aura-2" aria-hidden="true"></div>
+
+  <main class="app">
+    <!-- 顶部栏 -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="seal" aria-hidden="true">命</div>
+        <div>
+          <h1>本命异人打法鉴定</h1>
+          <p class="subtitle">异人之下 · 30秒测出你的上分本命</p>
+        </div>
+      </div>
+      <button class="chip-btn" id="rosterBtn" title="查看全部 8 位热门异人定位">📜 异人图鉴</button>
+    </header>
+
+    <!-- 视图 1：封面欢迎页 -->
+    <section class="card view" id="homeView">
+      <div class="hero-emblem" aria-hidden="true">
+        <div class="emblem-ring"></div>
+        <div class="emblem-core">炁</div>
+      </div>
+
+      <span class="pill-badge">7道实战情景 · 8位人气异人匹配</span>
+      <h2 class="hero-title">公测入坑练谁最顺手？<br />测出你的天命异人</h2>
+      <p class="hero-desc">
+        结合《异人之下》手游红蓝光博弈、体力管理与 3V3 鼎足论战节奏，通过 7 道真实对局选择，
+        为你生成专属<strong>五维打法画像、3V3 推荐搭档、上手 3 句口诀</strong>与可晒图的国潮命格卡。
+      </p>
+
+      <div class="feature-row">
+        <div class="feat-item"><span>⚡</span><b>30秒速测</b></div>
+        <div class="feat-item"><span>🎯</span><b>8大热门角色</b></div>
+        <div class="feat-item"><span>🖼️</span><b>一键晒命格卡</b></div>
+      </div>
+
+      <button class="primary-btn" id="startQuizBtn">开始鉴定我的本命异人</button>
+      <p class="last-result-tip hidden" id="lastResultTip"></p>
+    </section>
+
+    <!-- 视图 2：答题页 -->
+    <section class="card view hidden" id="quizView">
+      <div class="quiz-head">
+        <span class="step-label" id="stepLabel">第 1 / 7 题</span>
+        <span class="scene-tag" id="sceneTag">开局博弈</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <h2 class="question-title" id="questionTitle">题目加载中…</h2>
+      <p class="question-sub" id="questionSub"></p>
+
+      <div class="options-list" id="optionsList"></div>
+
+      <div class="quiz-foot">
+        <button class="ghost-btn" id="prevBtn">← 上一题</button>
+        <span class="quiz-hint">凭实战第一直觉选最准</span>
+      </div>
+    </section>
+
+    <!-- 视图 3：结果页 -->
+    <section class="card view hidden" id="resultView">
+      <div class="result-banner" id="resultBanner">
+        <div class="res-top-row">
+          <span class="res-badge" id="resArchetype">压制战神型</span>
+          <span class="match-score" id="resMatch">契合度 96%</span>
+        </div>
+
+        <div class="char-hero">
+          <div class="char-sigil" id="resSigil">宝</div>
+          <div class="char-meta">
+            <h2 id="resName">冯宝宝</h2>
+            <p class="char-title" id="resTitle">阿威十八式 · 埋人战神</p>
+            <div class="char-tags" id="resTags"></div>
+          </div>
+        </div>
+
+        <p class="char-quote" id="resQuote"></p>
+      </div>
+
+      <!-- 五维打法画像 -->
+      <div class="section-box">
+        <div class="section-head">
+          <h3>你的五维格斗画像</h3>
+          <span class="pos-tag" id="resPosition">推荐顺位：压轴</span>
+        </div>
+        <div class="radar-bars" id="radarBars"></div>
+      </div>
+
+      <!-- 3V3 搭档 & 备选本命 -->
+      <div class="section-box two-col">
+        <div>
+          <span class="mini-label">🤝 3V3 黄金搭档</span>
+          <p class="mini-val" id="resTeam"></p>
+        </div>
+        <div>
+          <span class="mini-label">✨ 次选本命异人</span>
+          <p class="mini-val" id="resRunnerUp"></p>
+        </div>
+      </div>
+
+      <!-- 上手 3 句口诀 -->
+      <div class="section-box">
+        <div class="section-head">
+          <h3>本命上手 3 句核心口诀</h3>
+        </div>
+        <ol class="tips-list" id="resTips"></ol>
+      </div>
+
+      <!-- 操作区 -->
+      <div class="result-actions">
+        <button class="primary-btn" id="posterBtn">🖼️ 生成命格卡晒图</button>
+        <button class="secondary-btn" id="retakeBtn">↻ 重新测试</button>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      纯前端本地运行 · 零广告零联网依赖 · 适配 TapTap 手机端与电脑端
+    </footer>
+  </main>
+
+  <!-- 全部异人图鉴弹窗 -->
+  <div class="modal-backdrop hidden" id="rosterModal" role="dialog" aria-modal="true" aria-labelledby="rosterTitle">
+    <div class="modal-card roster-modal-card">
+      <div class="modal-head">
+        <h3 id="rosterTitle">8 位热门异人定位速览</h3>
+        <button class="close-btn" id="closeRosterBtn" aria-label="关闭">✕</button>
+      </div>
+      <div class="roster-list" id="rosterList"></div>
+    </div>
+  </div>
+
+  <!-- 命格海报预览弹窗（兼容 TapTap 客户端长按保存与电脑端下载） -->
+  <div class="modal-backdrop hidden" id="posterModal" role="dialog" aria-modal="true" aria-labelledby="posterModalTitle">
+    <div class="modal-card poster-modal-card">
+      <div class="modal-head">
+        <h3 id="posterModalTitle">你的专属异人命格卡</h3>
+        <button class="close-btn" id="closePosterBtn" aria-label="关闭">✕</button>
+      </div>
+      <div class="poster-preview-wrap">
+        <img id="posterPreviewImg" alt="本命异人鉴定命格卡" />
+      </div>
+      <p class="poster-save-tip">📱 手机 / TapTap 客户端请<strong>长按上方图片</strong>保存，去论坛评论区晒出你的本命！</p>
+      <button class="primary-btn" id="downloadPosterBtn">📥 下载 PNG 原图</button>
+    </div>
+  </div>
+
+  <canvas id="posterCanvas" width="750" height="1160" class="hidden"></canvas>
+  <script src="./app.js"></script>
+</body>
+</html>
