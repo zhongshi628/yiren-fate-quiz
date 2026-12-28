@@ -3,160 +3,167 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>异人之下 · 本命异人打法鉴定</title>
+  <title>异人之下 · 选角与 3V3 身外身配队工具</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-aura bg-aura-1" aria-hidden="true"></div>
-  <div class="bg-aura bg-aura-2" aria-hidden="true"></div>
 
   <main class="app">
-    <!-- 顶部栏 -->
     <header class="topbar">
       <div class="brand">
-        <div class="seal" aria-hidden="true">命</div>
+        <div class="seal" aria-hidden="true">阵</div>
         <div>
-          <h1>本命异人打法鉴定</h1>
-          <p class="subtitle">异人之下 · 30秒测出你的上分本命</p>
+          <h1>异人选角与 3V3 配队工具</h1>
+          <p class="subtitle">条件筛选 · 鼎足论战排阵 · 身外身 4 点计算器</p>
         </div>
       </div>
-      <button class="chip-btn" id="rosterBtn" title="查看全部 8 位热门异人定位">📜 异人图鉴</button>
     </header>
 
-    <!-- 视图 1：封面欢迎页 -->
-    <section class="card view" id="homeView">
-      <div class="hero-emblem" aria-hidden="true">
-        <div class="emblem-ring"></div>
-        <div class="emblem-core">炁</div>
-      </div>
+    <!-- 主功能导航 -->
+    <nav class="main-tabs" role="tablist" aria-label="工具功能切换">
+      <button class="tab-btn active" data-tab="roster" role="tab">异人筛选查表</button>
+      <button class="tab-btn" data-tab="builder" role="tab">3V3 与身外身配装</button>
+      <button class="tab-btn" data-tab="compare" role="tab">双异人对比</button>
+    </nav>
 
-      <span class="pill-badge">7道实战情景 · 8位人气异人匹配</span>
-      <h2 class="hero-title">公测入坑练谁最顺手？<br />测出你的天命异人</h2>
-      <p class="hero-desc">
-        结合《异人之下》手游红蓝光博弈、体力管理与 3V3 鼎足论战节奏，通过 7 道真实对局选择，
-        为你生成专属<strong>五维打法画像、3V3 推荐搭档、上手 3 句口诀</strong>与可晒图的国潮命格卡。
-      </p>
+    <!-- 模块 1：异人条件筛选与资料速查 -->
+    <section class="panel" id="tab-roster">
+      <div class="filter-box">
+        <input type="search" id="searchInput" class="search-input" placeholder="输入异人名称或关键词筛选（如：防反、压起身、新手）" />
 
-      <div class="feature-row">
-        <div class="feat-item"><span>⚡</span><b>30秒速测</b></div>
-        <div class="feat-item"><span>🎯</span><b>8大热门角色</b></div>
-        <div class="feat-item"><span>🖼️</span><b>一键晒命格卡</b></div>
-      </div>
-
-      <button class="primary-btn" id="startQuizBtn">开始鉴定我的本命异人</button>
-      <p class="last-result-tip hidden" id="lastResultTip"></p>
-    </section>
-
-    <!-- 视图 2：答题页 -->
-    <section class="card view hidden" id="quizView">
-      <div class="quiz-head">
-        <span class="step-label" id="stepLabel">第 1 / 7 题</span>
-        <span class="scene-tag" id="sceneTag">开局博弈</span>
-      </div>
-      <div class="progress-track">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
-
-      <h2 class="question-title" id="questionTitle">题目加载中…</h2>
-      <p class="question-sub" id="questionSub"></p>
-
-      <div class="options-list" id="optionsList"></div>
-
-      <div class="quiz-foot">
-        <button class="ghost-btn" id="prevBtn">← 上一题</button>
-        <span class="quiz-hint">凭实战第一直觉选最准</span>
-      </div>
-    </section>
-
-    <!-- 视图 3：结果页 -->
-    <section class="card view hidden" id="resultView">
-      <div class="result-banner" id="resultBanner">
-        <div class="res-top-row">
-          <span class="res-badge" id="resArchetype">压制战神型</span>
-          <span class="match-score" id="resMatch">契合度 96%</span>
-        </div>
-
-        <div class="char-hero">
-          <div class="char-sigil" id="resSigil">宝</div>
-          <div class="char-meta">
-            <h2 id="resName">冯宝宝</h2>
-            <p class="char-title" id="resTitle">阿威十八式 · 埋人战神</p>
-            <div class="char-tags" id="resTags"></div>
+        <div class="filter-row">
+          <span class="filter-label">顺位</span>
+          <div class="chip-group" id="posFilter">
+            <button class="chip active" data-val="all">全部</button>
+            <button class="chip" data-val="先锋">先锋</button>
+            <button class="chip" data-val="中坚">中坚</button>
+            <button class="chip" data-val="压轴">压轴</button>
           </div>
         </div>
 
-        <p class="char-quote" id="resQuote"></p>
+        <div class="filter-row">
+          <span class="filter-label">风格</span>
+          <div class="chip-group" id="styleFilter">
+            <button class="chip active" data-val="all">全部</button>
+            <button class="chip" data-val="压制">近身压制</button>
+            <button class="chip" data-val="游走">机动游走</button>
+            <button class="chip" data-val="防反">防反控场</button>
+            <button class="chip" data-val="消耗">远程消耗</button>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <span class="filter-label">门槛</span>
+          <div class="chip-group" id="diffFilter">
+            <button class="chip active" data-val="all">全部</button>
+            <button class="chip" data-val="新手推荐">新手推荐</button>
+            <button class="chip" data-val="进阶精通">进阶精通</button>
+          </div>
+        </div>
       </div>
 
-      <!-- 五维打法画像 -->
-      <div class="section-box">
+      <div class="list-meta">
+        <span id="rosterCount">共 8 位异人资料</span>
+        <button class="link-btn" id="resetFilterBtn">重置筛选</button>
+      </div>
+
+      <div class="roster-grid" id="rosterGrid"></div>
+    </section>
+
+    <!-- 模块 2：3V3 鼎足论战排阵 + 身外身 4 点配装计算器 -->
+    <section class="panel hidden" id="tab-builder">
+      <div class="section-card">
         <div class="section-head">
-          <h3>你的五维格斗画像</h3>
-          <span class="pos-tag" id="resPosition">推荐顺位：压轴</span>
+          <h2>1. 热门 3V3 阵容模板（一键填入）</h2>
         </div>
-        <div class="radar-bars" id="radarBars"></div>
+        <div class="preset-row" id="presetRow"></div>
       </div>
 
-      <!-- 3V3 搭档 & 备选本命 -->
-      <div class="section-box two-col">
-        <div>
-          <span class="mini-label">🤝 3V3 黄金搭档</span>
-          <p class="mini-val" id="resTeam"></p>
-        </div>
-        <div>
-          <span class="mini-label">✨ 次选本命异人</span>
-          <p class="mini-val" id="resRunnerUp"></p>
-        </div>
-      </div>
-
-      <!-- 上手 3 句口诀 -->
-      <div class="section-box">
+      <div class="section-card">
         <div class="section-head">
-          <h3>本命上手 3 句核心口诀</h3>
+          <h2>2. 鼎足论战出场顺位配置</h2>
+          <button class="link-btn" id="clearTeamBtn">清空阵容</button>
         </div>
-        <ol class="tips-list" id="resTips"></ol>
+
+        <div class="slots-grid">
+          <label class="slot-box">
+            <span class="slot-role">一号位 · 先锋（消耗/骗闪）</span>
+            <select id="slot0" class="slot-select"></select>
+            <span class="slot-note" id="slotNote0"></span>
+          </label>
+          <label class="slot-box">
+            <span class="slot-role">二号位 · 中坚（承上启下）</span>
+            <select id="slot1" class="slot-select"></select>
+            <span class="slot-note" id="slotNote1"></span>
+          </label>
+          <label class="slot-box">
+            <span class="slot-role">三号位 · 压轴（残局收割）</span>
+            <select id="slot2" class="slot-select"></select>
+            <span class="slot-note" id="slotNote2"></span>
+          </label>
+        </div>
+        <p class="warn-text hidden" id="dupWarn">⚠️ 3V3 阵容中存在重复异人，请调整为 3 名不同角色。</p>
       </div>
 
-      <!-- 操作区 -->
-      <div class="result-actions">
-        <button class="primary-btn" id="posterBtn">🖼️ 生成命格卡晒图</button>
-        <button class="secondary-btn" id="retakeBtn">↻ 重新测试</button>
+      <div class="section-card">
+        <div class="section-head">
+          <h2>3. 身外身 4 点配装计算器</h2>
+          <span class="budget-badge" id="budgetBadge">点数 0/4 · 数量 0/3</span>
+        </div>
+        <p class="section-desc">规则参考：单局最多携带 <strong>3 个</strong>身外身，且总点数上限为 <strong>4 点</strong>。点击下方条目实时计算组合。</p>
+
+        <div class="aid-list" id="aidList"></div>
+        <p class="warn-text hidden" id="aidWarn"></p>
+      </div>
+
+      <div class="section-card">
+        <div class="section-head">
+          <h2>4. 阵容结构分析与导出</h2>
+        </div>
+        <ul class="analysis-list" id="analysisList"></ul>
+        <div class="export-row">
+          <button class="primary-btn" id="exportCardBtn">📄 生成 3V3 配置单图片</button>
+        </div>
       </div>
     </section>
 
+    <!-- 模块 3：双异人定位横向对比 -->
+    <section class="panel hidden" id="tab-compare">
+      <div class="section-card">
+        <div class="section-head">
+          <h2>选择两位异人横向对比</h2>
+        </div>
+        <div class="compare-pickers">
+          <select id="cmpA" class="slot-select"></select>
+          <span class="vs-label">对比</span>
+          <select id="cmpB" class="slot-select"></select>
+        </div>
+      </div>
+      <div class="section-card" id="compareTableWrap"></div>
+    </section>
+
     <footer class="footer-note">
-      纯前端本地运行 · 零广告零联网依赖 · 适配 TapTap 手机端与电脑端
+      纯静态资料查询与配装计算工具 · 本地离线运行
     </footer>
   </main>
 
-  <!-- 全部异人图鉴弹窗 -->
-  <div class="modal-backdrop hidden" id="rosterModal" role="dialog" aria-modal="true" aria-labelledby="rosterTitle">
-    <div class="modal-card roster-modal-card">
+  <!-- 配置单图片预览弹窗（兼容 TapTap WebView 长按保存与电脑端下载） -->
+  <div class="modal-backdrop hidden" id="exportModal" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+    <div class="modal-card">
       <div class="modal-head">
-        <h3 id="rosterTitle">8 位热门异人定位速览</h3>
-        <button class="close-btn" id="closeRosterBtn" aria-label="关闭">✕</button>
+        <h3 id="exportModalTitle">3V3 战术配置单</h3>
+        <button class="close-btn" id="closeExportBtn" aria-label="关闭">✕</button>
       </div>
-      <div class="roster-list" id="rosterList"></div>
+      <div class="preview-wrap">
+        <img id="exportPreviewImg" alt="3V3 阵容与身外身配置单" />
+      </div>
+      <p class="save-tip">📱 手机 / TapTap 客户端请<strong>长按上方配置单图片</strong>保存或转发讨论</p>
+      <button class="primary-btn" id="downloadCardBtn">📥 下载配置单 PNG</button>
     </div>
   </div>
 
-  <!-- 命格海报预览弹窗（兼容 TapTap 客户端长按保存与电脑端下载） -->
-  <div class="modal-backdrop hidden" id="posterModal" role="dialog" aria-modal="true" aria-labelledby="posterModalTitle">
-    <div class="modal-card poster-modal-card">
-      <div class="modal-head">
-        <h3 id="posterModalTitle">你的专属异人命格卡</h3>
-        <button class="close-btn" id="closePosterBtn" aria-label="关闭">✕</button>
-      </div>
-      <div class="poster-preview-wrap">
-        <img id="posterPreviewImg" alt="本命异人鉴定命格卡" />
-      </div>
-      <p class="poster-save-tip">📱 手机 / TapTap 客户端请<strong>长按上方图片</strong>保存，去论坛评论区晒出你的本命！</p>
-      <button class="primary-btn" id="downloadPosterBtn">📥 下载 PNG 原图</button>
-    </div>
-  </div>
-
-  <canvas id="posterCanvas" width="750" height="1160" class="hidden"></canvas>
+  <canvas id="exportCanvas" width="750" height="1060" class="hidden"></canvas>
   <script src="./app.js"></script>
 </body>
 </html>
